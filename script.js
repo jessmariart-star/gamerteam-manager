@@ -4,10 +4,22 @@ const equipe = [
   { nome: "Fer", funcao: "Iniciador", pontuacao: 2100 }
 ];
 
-// Mostra a mensagem no console (terminal) e na tela
+// Mostra a mensagem no console e na tela, e atualiza o ranking
 function mostrar(mensagem) {
   console.log(mensagem);
-  alert(mensagem);
+  document.getElementById("aviso").textContent = mensagem;
+  desenharRanking();
+}
+
+function desenharRanking() {
+  const lista = document.getElementById("ranking");
+  lista.innerHTML = "";
+  const ordenada = [...equipe].sort((x, y) => y.pontuacao - x.pontuacao);
+  for (let i = 0; i < ordenada.length; i++) {
+    const item = document.createElement("li");
+    item.textContent = `${ordenada[i].nome} (${ordenada[i].funcao}): ${ordenada[i].pontuacao} pontos`;
+    lista.appendChild(item);
+  }
 }
 
 function lerNumero(mensagem) {
@@ -29,35 +41,35 @@ function encontrarJogador(nome) {
 
 function cadastrarJogador() {
   const nome = (prompt("Nome do jogador:") || "").trim();
-  if (!nome) return alert("Nome inválido.");
-  if (encontrarJogador(nome)) return alert("Esse jogador já está cadastrado.");
+  if (!nome) return mostrar("Nome inválido.");
+  if (encontrarJogador(nome)) return mostrar("Esse jogador já está cadastrado.");
 
   const funcao = (prompt("Função do jogador:") || "").trim();
-  if (!funcao) return alert("Função inválida.");
+  if (!funcao) return mostrar("Função inválida.");
 
   const pontos = lerNumero("Pontuação:");
-  if (pontos === null) return alert("Pontuação inválida.");
+  if (pontos === null) return mostrar("Pontuação inválida.");
 
   equipe.push({ nome: nome, funcao: funcao, pontuacao: pontos });
-  alert("Jogador cadastrado!");
+  mostrar("Jogador cadastrado!");
 }
 
 function listarJogadores() {
-  if (equipe.length === 0) return alert("Nenhum jogador cadastrado.");
+  if (equipe.length === 0) return mostrar("Nenhum jogador cadastrado.");
   let lista = "";
   for (let i = 0; i < equipe.length; i++) {
     lista += `${equipe[i].nome}: ${equipe[i].pontuacao} pontos\n`;
   }
-  alert(lista);
+  mostrar(lista);
 }
 
 function exibirMedia() {
-  if (equipe.length === 0) return alert("Nenhum jogador cadastrado.");
+  if (equipe.length === 0) return mostrar("Nenhum jogador cadastrado.");
   let soma = 0;
   for (let i = 0; i < equipe.length; i++) {
     soma += equipe[i].pontuacao;
   }
-  alert(`Média da equipe: ${(soma / equipe.length).toFixed(2)}`);
+  mostrar(`Média da equipe: ${(soma / equipe.length).toFixed(2)}`);
 }
 
 function buscarJogador() {
@@ -81,22 +93,4 @@ function atualizarPontuacao() {
   mostrar(`SUCESSO! A pontuação de ${jogadorAtual.nome} subiu para ${jogadorAtual.pontuacao} pontos!`);
 }
 
-function menu() {
-  let opcao;
-  do {
-    opcao = prompt(
-      "1 - Cadastrar jogador\n2 - Listar equipe\n3 - Média da equipe\n" +
-      "4 - Buscar jogador\n5 - Atualizar pontos\n0 - Sair"
-    );
-    if (opcao === null || opcao === "0") break;
-
-    switch (opcao) {
-      case "1": cadastrarJogador(); break;
-      case "2": listarJogadores(); break;
-      case "3": exibirMedia(); break;
-      case "4": buscarJogador(); break;
-      case "5": atualizarPontuacao(); break;
-      default: alert("Opção inválida.");
-    }
-  } while (true);
-}
+desenharRanking();

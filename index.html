@@ -4,10 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GamerTeam Manager</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>🎮 GamerTeam Manager</h1>
-  <button onclick="menu()">Abrir menu</button>
+  <main>
+    <h1>🎮 GamerTeam Manager</h1>
+    <div class="botoes">
+      <button onclick="cadastrarJogador()">Cadastrar jogador</button>
+      <button onclick="listarJogadores()">Listar equipe</button>
+      <button onclick="exibirMedia()">Média da equipe</button>
+      <button onclick="buscarJogador()">Buscar jogador</button>
+      <button onclick="atualizarPontuacao()">Atualizar pontos</button>
+    </div>
+    <p id="aviso" aria-live="polite">Escolha uma opção.</p>
+    <h2>🏆 Ranking</h2>
+    <ol id="ranking"></ol>
+  </main>
   <script src="script.js"></script>
 </body>
 </html>
